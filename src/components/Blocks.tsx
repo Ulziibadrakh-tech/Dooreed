@@ -9,6 +9,7 @@ import { RichText } from './RichText'
 import { PostCard } from './PostCard'
 import { ContactForm } from './ContactForm'
 import { Booking } from './Booking'
+import { NodeGraph } from './NodeGraph'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type B = Record<string, any> & { blockType: string; id?: string }
@@ -24,7 +25,10 @@ function Section({ label, title, children, id }: { label?: string; title?: strin
   return (
     <section className="section" id={id}>
       <div className="wrap grid">
-        <div className="section__label">{label}</div>
+        <div className="section__label">
+          {label ? <span className="section__dot" data-c={(parseInt(label, 10) || 0) % 4} aria-hidden="true" /> : null}
+          {label}
+        </div>
         <div className="section__body">
           {title ? <h2 className="section__title">{title}</h2> : null}
           {children}
@@ -56,7 +60,15 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
               <div className="hero__media">
                 <Img media={b.image as MediaDoc} priority sizes="100vw" />
               </div>
-            ) : null}
+            ) : b.variant !== 'compact' ? (
+              <div className="hero__graph">
+                <NodeGraph seed={locale === 'mn' ? 11 : 7} />
+              </div>
+            ) : (
+              <div className="hero__mini">
+                <NodeGraph seed={[...String(b.heading || '')].reduce((a, ch) => a + ch.charCodeAt(0), 0)} width={420} height={320} chains={2} length={5} />
+              </div>
+            )}
           </div>
         </section>
       )
@@ -172,6 +184,7 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
     case 'cta':
       return (
         <section className="cta">
+          <NodeGraph className="cta__graph" seed={23} width={640} height={420} chains={3} length={6} stroke="#8e8c86" />
           <div className="wrap grid">
             <h2>{b.heading}</h2>
             {b.text ? <p>{b.text}</p> : null}

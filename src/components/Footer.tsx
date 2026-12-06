@@ -9,6 +9,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear()
   return (
     <footer className="footer">
+      <div className="mondrian-bar" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
       <div className="wrap grid">
         <div className="footer__brand">
           <img src="/logo-wordmark-light.png" alt="DOOREED" width={152} height={30} className="brand__logo" loading="lazy" />
