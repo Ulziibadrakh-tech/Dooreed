@@ -395,3 +395,75 @@ a:hover .arrow::after, .btn:hover.arrow::after { transform: translateX(3px); }
 .hero__mini { position: absolute; right: var(--margin); top: 50%; transform: translateY(-50%); width: min(30vw, 400px); pointer-events: none; }
 .hero--compact .wrap { position: relative; }
 @media (max-width: 1240px) { .hero__mini { display: none; } }
+
+/* ---------- Scroll: stacking cards with 3D depth ---------- */
+.stack { perspective: 1800px; perspective-origin: 50% 0; }
+.stack__card {
+  position: sticky;
+  top: min(72px, calc(100vh - var(--h, 0px)));
+  background: var(--paper);
+  transform-origin: 50% 0;
+  overflow: clip;
+}
+.stack__card::after { content: ''; position: absolute; inset: 0; background: #0b0b14; opacity: var(--shade, 0); pointer-events: none; border-radius: inherit; z-index: 3; }
+.stack__card + .stack__card {
+  border-radius: 28px 28px 0 0;
+  margin-top: -28px;
+  box-shadow: 0 -1px 0 var(--rule), 0 -22px 44px -28px rgba(17, 17, 17, 0.35);
+}
+.stack .section { border-top: 0; }
+.stack__card + .stack__card > .section { padding-top: calc(var(--space-l) + 12px); }
+.stack__card--cta { background: var(--c-blue); }
+.fx-ready .stack__card { will-change: transform; }
+
+/* Reveal: contents rise in once */
+.fx-ready .stack__card:not(.stack__card--hero) :is(.section__label, .section__body > *, .numgrid li, .facts > div, .steps li, .cards > *, .fold details, .cta .wrap > *, .profile > *) {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+}
+.fx-ready .stack__card:not(.stack__card--hero):not(.is-in) :is(.section__label, .section__body > *, .numgrid li, .facts > div, .steps li, .cards > *, .fold details, .cta .wrap > *, .profile > *) {
+  opacity: 0; transform: translateY(28px);
+}
+.fx-ready .stack__card :is(.numgrid li, .facts > div, .steps li, .cards > *, .fold details):nth-child(2) { transition-delay: 0.08s; }
+.fx-ready .stack__card :is(.numgrid li, .facts > div, .steps li, .cards > *, .fold details):nth-child(3) { transition-delay: 0.16s; }
+.fx-ready .stack__card :is(.numgrid li, .facts > div, .steps li, .cards > *, .fold details):nth-child(4) { transition-delay: 0.24s; }
+.fx-ready .stack__card :is(.numgrid li, .facts > div, .steps li, .cards > *, .fold details):nth-child(5) { transition-delay: 0.32s; }
+.fx-ready .stack__card :is(.numgrid li, .facts > div, .steps li, .cards > *, .fold details):nth-child(n+6) { transition-delay: 0.4s; }
+.fx-ready .stack__card .section__body > :nth-child(2) { transition-delay: 0.08s; }
+.fx-ready .stack__card .section__body > :nth-child(n+3) { transition-delay: 0.16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack { perspective: none; }
+  .fx-ready .stack__card :is(.section__label, .section__body > *, .numgrid li, .facts > div, .steps li, .cards > *, .fold details, .cta .wrap > *, .profile > *) { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- Folding long text ---------- */
+.fold { border-top: 1px solid var(--ink); margin-top: var(--space-m); }
+.fold details { border-bottom: 1px solid var(--rule); }
+.fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 1em; align-items: center; padding: 1.1em 0; font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: ''; width: 34px; height: 34px; border-radius: 50%; background: var(--paper-2) no-repeat center / 14px; background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)); background-size: 14px 1.6px, 1.6px 14px; transition: transform 0.3s, background-color 0.3s; }
+.fold details[open] summary::after { transform: rotate(45deg); background-color: var(--c-yellow); }
+.fold summary:hover .fold__t { color: var(--c-blue); }
+.fold__n { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--c-pink); }
+.fold details:nth-child(4n+1) .fold__n { background: var(--c-red); color: #fff; }
+.fold details:nth-child(4n+2) .fold__n { background: var(--c-yellow); }
+.fold details:nth-child(4n+3) .fold__n { background: var(--c-blue); color: #fff; }
+.fold__body { padding: 0 0 var(--space-m) calc(12px + 1em); }
+.fold details[open] .fold__body { animation: foldIn 0.4s ease both; }
+@keyframes foldIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 620px) { .fold__body { padding-left: 0; } }
+
+/* ---------- Articles: progress bar and contents list ---------- */
+.readbar { position: fixed; top: 72px; left: 0; right: 0; height: 3px; z-index: 49; pointer-events: none; }
+.readbar span { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--c-red), var(--c-yellow) 50%, var(--c-blue)); }
+.article__aside { grid-column: 1 / span 3; }
+.toc { position: sticky; top: 104px; padding-right: var(--gutter); font-size: var(--step--1); }
+.toc__label { text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 500; margin-bottom: 1em; display: flex; align-items: center; gap: 0.6em; }
+.toc__label::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c-blue); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.toc li a { display: block; padding: 0.35em 0 0.35em 1em; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+.toc li.toc__l3 a { padding-left: 2em; font-size: 0.95em; }
+.toc li a:hover { color: var(--ink); }
+.toc li.is-active a { color: var(--ink); border-left-color: var(--c-red); font-weight: 500; }
+@media (max-width: 900px) { .article__aside { display: none; } }
+.prose :is(h2, h3, h4) { scroll-margin-top: 100px; }

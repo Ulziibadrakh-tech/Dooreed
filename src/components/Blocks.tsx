@@ -10,6 +10,7 @@ import { PostCard } from './PostCard'
 import { ContactForm } from './ContactForm'
 import { Booking } from './Booking'
 import { NodeGraph } from './NodeGraph'
+import { ScrollFx } from './fx/ScrollFx'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type B = Record<string, any> & { blockType: string; id?: string }
@@ -36,6 +37,38 @@ function Section({ label, title, children, id }: { label?: string; title?: strin
       </div>
     </section>
   )
+}
+
+/* Long rich text with several headings folds into open/close sections. */
+function textOf(n: any): string {
+  if (!n) return ''
+  if (typeof n.text === 'string') return n.text
+  return (n.children || []).map(textOf).join(' ')
+}
+function foldParts(body: any) {
+  const kids: any[] = body?.root?.children || []
+  const isHead = (k: any) => k?.type === 'heading' && (k.tag === 'h2' || k.tag === 'h3')
+  const heads = kids.filter(isHead)
+  const len = kids.reduce((a, k) => a + textOf(k).length, 0)
+  if (heads.length < 3 || len < 1800) return null
+  const wrap = (children: any[]) => ({ ...body, root: { ...body.root, children } })
+  for (const level of ['h2', 'h3']) {
+    const intro: any[] = []
+    const sections: { title: string; body: any }[] = []
+    let cur: { title: string; kids: any[] } | null = null
+    for (const k of kids) {
+      if (k?.type === 'heading' && k.tag === level) {
+        if (cur) sections.push({ title: cur.title, body: wrap(cur.kids) })
+        cur = { title: textOf(k).trim(), kids: [] }
+      } else if (cur) cur.kids.push(k)
+      else intro.push(k)
+    }
+    if (cur) sections.push({ title: cur.title, body: wrap(cur.kids) })
+    // keep the intro short: if most text sits before the first fold, try the next level
+    const introLen = intro.reduce((n, k) => n + textOf(k).length, 0)
+    if (sections.length >= 3 && introLen < len * 0.4) return { intro: intro.length ? wrap(intro) : null, sections }
+  }
+  return null
 }
 
 async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index: number; h1Done: boolean }) {
@@ -124,12 +157,34 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
           </div>
         </section>
       )
-    case 'content':
+    case 'content': {
+      const cls = b.width === 'wide' ? 'prose prose--wide' : 'prose'
+      const parts = foldParts(b.body)
       return (
         <Section label={b.heading ? num : undefined} title={b.heading}>
-          <RichText data={b.body} className={b.width === 'wide' ? 'prose prose--wide' : 'prose'} />
+          {parts ? (
+            <>
+              {parts.intro ? <RichText data={parts.intro} className={cls} /> : null}
+              <div className="fold">
+                {parts.sections.map((s, i) => (
+                  <details key={i} open={i === 0}>
+                    <summary>
+                      <span className="fold__n" aria-hidden="true" />
+                      <span className="fold__t">{s.title}</span>
+                    </summary>
+                    <div className="fold__body">
+                      <RichText data={s.body} className={cls} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </>
+          ) : (
+            <RichText data={b.body} className={cls} />
+          )}
         </Section>
       )
+    }
     case 'steps':
       return (
         <Section label={num} title={b.heading}>
@@ -236,8 +291,17 @@ export async function Blocks({ blocks, locale }: { blocks: B[] | null | undefine
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i]
     const numbered = !['hero', 'cta', 'latestInsights', 'profile'].includes(b.blockType) && !(b.blockType === 'content' && !b.heading)
-    out.push(<Block key={b.id || i} b={b} locale={locale} index={numbered ? n++ : n} h1Done={h1Done} />)
+    out.push(
+      <div key={b.id || i} className={`stack__card stack__card--${b.blockType}`}>
+        <Block b={b} locale={locale} index={numbered ? n++ : n} h1Done={h1Done} />
+      </div>,
+    )
     if (b.blockType === 'hero') h1Done = true
   }
-  return <>{out}</>
+  return (
+    <div className="stack">
+      {out}
+      <ScrollFx />
+    </div>
+  )
 }

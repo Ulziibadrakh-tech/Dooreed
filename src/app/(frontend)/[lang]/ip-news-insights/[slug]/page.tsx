@@ -7,6 +7,7 @@ import { findRedirect, getCategory, getPost, listPosts, payloadClient } from '@/
 import { buildMetadata } from '@/lib/seo'
 import { Shell } from '@/components/Shell'
 import { PostCard, fmtDate } from '@/components/PostCard'
+import { ArticleTools } from '@/components/fx/ArticleTools'
 import { RichText } from '@/components/RichText'
 import { Img } from '@/components/Media'
 import { JsonLd } from '@/components/JsonLd'
@@ -98,6 +99,7 @@ export default async function PostOrCategory({ params, searchParams }: P) {
             { name: post.title as string, path: postPath(lang, slug) },
           ])}
         />
+        <div className="readbar" aria-hidden="true"><span /></div>
         <article>
           <header className="article__head">
             <div className="wrap grid">
@@ -117,6 +119,9 @@ export default async function PostOrCategory({ params, searchParams }: P) {
             </div>
           </header>
           <div className="wrap grid">
+            <aside className="article__aside">
+              <ArticleTools label={d.onThisPage} />
+            </aside>
             <div className="article__body">
               {post.featuredImage && typeof post.featuredImage === 'object' ? (
                 <div className="article__image">
