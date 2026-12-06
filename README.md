@@ -27,7 +27,42 @@ MEDIA_DIR=/path/to/media_files pnpm import:wordpress
 
 The import is repeatable: it clears and refills pages, articles, categories, media and redirects. It writes the owner's first password to `.owner-credentials` (git-ignored) and the full old-to-new address list to `migration/redirect-map.csv`.
 
-## Production
+## Deploy on Vercel
+
+The app (website and admin at `/admin`) deploys as one Vercel project. Vercel's disk is not permanent, so the database is Postgres (Neon) and uploads go to Vercel Blob.
+
+1. **Import the repository** in Vercel (framework: Next.js; build settings can stay default).
+2. In the project's **Storage** tab, add **Neon Postgres** and **Blob**. They add `DATABASE_URL` / `POSTGRES_URL` and `BLOB_READ_WRITE_TOKEN` automatically.
+3. Add these **environment variables**:
+
+   | Variable | Value |
+   | --- | --- |
+   | `PAYLOAD_SECRET` | a long random string (e.g. `openssl rand -hex 32`) |
+   | `NEXT_PUBLIC_SERVER_URL` | the site address, e.g. `https://dooreed.vercel.app` (later `https://dooreed.com`) |
+   | `SITE_INDEXABLE` | leave unset for the preview (search engines stay out); `true` only on the live domain |
+   | `SMTP_*`, `EMAIL_FROM` | optional, for booking and enquiry emails |
+
+4. **Fill the database once** from a computer that has the downloaded media folder. Put the Neon and Blob values in `.env.vercel` (git-ignored):
+
+   ```bash
+   DATABASE_URL=postgres://…   # from Vercel > Storage > Neon > .env.local tab
+   BLOB_READ_WRITE_TOKEN=vercel_blob_rw_…
+   PAYLOAD_SECRET=…            # same value as on Vercel
+   NEXT_PUBLIC_SERVER_URL=https://dooreed.vercel.app
+   ```
+
+   then run
+
+   ```bash
+   MEDIA_DIR=/path/to/media_files pnpm vercel:seed   # migrations + pages, articles, images, redirects
+   ```
+
+   The owner's first password is written to `.owner-credentials`.
+5. **Redeploy** in Vercel so the pages are pre-rendered with the content.
+
+Database migrations live in `src/migrations` and run automatically when the app starts in production. After changing a collection or field, create one with `pnpm payload migrate:create <name>` against a Postgres database and commit it.
+
+## Production (other hosts)
 
 Set these environment variables on the host:
 
@@ -37,10 +72,10 @@ Set these environment variables on the host:
 | `PAYLOAD_SECRET` | Long random string |
 | `NEXT_PUBLIC_SERVER_URL` | `https://dooreed.com` |
 | `SITE_INDEXABLE` | `true` on the live site only; anything else sends `Disallow: /` in robots.txt |
-| `S3_*` | Cloudflare R2 or S3 bucket for uploads |
+| `BLOB_READ_WRITE_TOKEN` or `S3_*` | Vercel Blob, or a Cloudflare R2 / S3 bucket, for uploads |
 | `SMTP_*`, `EMAIL_FROM` | Outgoing email for booking confirmations and enquiry notifications |
 
-Then `pnpm build && pnpm start`. With PostgreSQL, create migrations with `pnpm payload migrate:create` and run `pnpm payload migrate` on deploy.
+Then `pnpm build && pnpm start`.
 
 ### Launch checklist
 

@@ -4,6 +4,8 @@ import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { migrations } from './migrations'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -29,13 +31,20 @@ import { SITE_URL } from './lib/site'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const dbUrl = process.env.DATABASE_URL || 'file:./dooreed.db'
+// Vercel + Neon provide DATABASE_URL (or POSTGRES_URL); locally a SQLite file is used.
+const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || 'file:./dooreed.db'
 const db = dbUrl.startsWith('postgres')
-  ? postgresAdapter({ pool: { connectionString: dbUrl } })
+  ? postgresAdapter({
+      pool: { connectionString: dbUrl },
+      // Schema is managed by migrations in src/migrations; they run on start-up in production.
+      push: false,
+      prodMigrations: migrations,
+    })
   : // Local SQLite preview: schema changes are applied by scripts/fix-sqlite-schema.mjs
     sqliteAdapter({ client: { url: dbUrl }, push: process.env.SQLITE_PUSH === 'true' })
 
 const useS3 = Boolean(process.env.S3_BUCKET)
+const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -113,7 +122,13 @@ export default buildConfig({
         hooks: { afterChange: [revalidateAll] },
       },
     }),
-    ...(useS3
+    ...(useBlob
+      ? [
+          // Vercel Blob: uploaded images and PDFs (Vercel's own disk is not permanent).
+          vercelBlobStorage({ collections: { media: true }, token: process.env.BLOB_READ_WRITE_TOKEN as string }),
+        ]
+      : []),
+    ...(useS3 && !useBlob
       ? [
           s3Storage({
             collections: { media: true },
