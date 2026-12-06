@@ -396,25 +396,43 @@ a:hover .arrow::after, .btn:hover.arrow::after { transform: translateX(3px); }
 .hero--compact .wrap { position: relative; }
 @media (max-width: 1240px) { .hero__mini { display: none; } }
 
-/* ---------- Scroll: stacking cards with 3D depth ---------- */
-.stack { perspective: 1800px; perspective-origin: 50% 0; }
-.stack__card {
+/* ---------- Scroll: stacking cards with 3D depth (home page) ---------- */
+.stack--3d { perspective: 1800px; perspective-origin: 50% 0; }
+.stack__card { position: relative; background: var(--paper); }
+.stack--3d .stack__card {
   position: sticky;
   top: min(72px, calc(100vh - var(--h, 0px)));
-  background: var(--paper);
   transform-origin: 50% 0;
   overflow: clip;
 }
-.stack__card::after { content: ''; position: absolute; inset: 0; background: #0b0b14; opacity: var(--shade, 0); pointer-events: none; border-radius: inherit; z-index: 3; }
-.stack__card + .stack__card {
+.stack--3d .stack__card::after { content: ''; position: absolute; inset: 0; background: #0b0b14; opacity: var(--shade, 0); pointer-events: none; border-radius: inherit; z-index: 3; }
+.stack--3d .stack__card + .stack__card {
   border-radius: 28px 28px 0 0;
   margin-top: -28px;
   box-shadow: 0 -1px 0 var(--rule), 0 -22px 44px -28px rgba(17, 17, 17, 0.35);
 }
-.stack .section { border-top: 0; }
-.stack__card + .stack__card > .section { padding-top: calc(var(--space-l) + 12px); }
+.stack--3d .section { border-top: 0; }
+.stack--3d .stack__card + .stack__card > .section { padding-top: calc(var(--space-l) + 12px); }
 .stack__card--cta { background: var(--c-blue); }
-.fx-ready .stack__card { will-change: transform; }
+.fx-ready .stack--3d .stack__card { will-change: transform; }
+
+/* ---------- Scroll: flowing lines (other pages) ---------- */
+.stack--flow .section { border-top: 0; }
+.stack--flow .stack__card + .stack__card::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2;
+  background: var(--line, var(--rule)); transform-origin: 0 50%;
+}
+.stack--flow .stack__card:nth-child(4n+2) { --line: var(--c-red); }
+.stack--flow .stack__card:nth-child(4n+3) { --line: var(--c-yellow); }
+.stack--flow .stack__card:nth-child(4n+4) { --line: var(--c-blue); }
+.stack--flow .stack__card:nth-child(4n+5) { --line: var(--c-pink); }
+.fx-ready .stack--flow .stack__card + .stack__card::before { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.7,0,.2,1); }
+.fx-ready .stack--flow .stack__card + .stack__card.is-in::before { transform: scaleX(1); }
+.fx-ready .stack--flow .section__dot { transform: scale(0); transition: transform 0.5s cubic-bezier(.3,1.6,.5,1) 0.5s; }
+.fx-ready .stack--flow .is-in .section__dot { transform: scale(1); }
+.fx-ready .stack--flow .stack__card:not(.stack__card--hero):not(.is-in) .section__body > * { transform: translateX(-24px); }
+.hero__mini .nodegraph { transition: transform 0.1s linear; }
+.hero__mini { transform: translateY(calc(-50% + var(--par, 0px))) rotate(var(--rot, 0deg)); }
 
 /* Reveal: contents rise in once */
 .fx-ready .stack__card:not(.stack__card--hero) :is(.section__label, .section__body > *, .numgrid li, .facts > div, .steps li, .cards > *, .fold details, .cta .wrap > *, .profile > *) {
@@ -432,7 +450,8 @@ a:hover .arrow::after, .btn:hover.arrow::after { transform: translateX(3px); }
 .fx-ready .stack__card .section__body > :nth-child(n+3) { transition-delay: 0.16s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stack { perspective: none; }
+  .stack--3d { perspective: none; }
+  .fx-ready .stack--flow .stack__card + .stack__card::before, .fx-ready .stack--flow .section__dot { transform: none !important; }
   .fx-ready .stack__card :is(.section__label, .section__body > *, .numgrid li, .facts > div, .steps li, .cards > *, .fold details, .cta .wrap > *, .profile > *) { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 

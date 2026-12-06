@@ -40,7 +40,7 @@ export default async function Home({ params }: P) {
       <JsonLd data={organizationSchema(settings as never, lang)} />
       <JsonLd data={founderSchema()} />
       {faq ? <JsonLd data={faq} /> : null}
-      <Blocks blocks={page.layout as never} locale={lang} />
+      <Blocks blocks={page.layout as never} locale={lang} motion="stack" />
     </Shell>
   )
 }

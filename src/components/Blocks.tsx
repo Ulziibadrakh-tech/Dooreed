@@ -283,7 +283,7 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
   }
 }
 
-export async function Blocks({ blocks, locale }: { blocks: B[] | null | undefined; locale: Locale }) {
+export async function Blocks({ blocks, locale, motion = 'flow' }: { blocks: B[] | null | undefined; locale: Locale; motion?: 'stack' | 'flow' }) {
   if (!blocks?.length) return null
   let h1Done = false
   let n = 0
@@ -299,9 +299,9 @@ export async function Blocks({ blocks, locale }: { blocks: B[] | null | undefine
     if (b.blockType === 'hero') h1Done = true
   }
   return (
-    <div className="stack">
+    <div className={`stack stack--${motion === 'stack' ? '3d' : 'flow'}`}>
       {out}
-      <ScrollFx />
+      <ScrollFx mode={motion} />
     </div>
   )
 }

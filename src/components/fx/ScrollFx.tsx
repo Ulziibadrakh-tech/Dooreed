@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
  *  - reveal: block contents rise in once as they enter the viewport.
  * Pure enhancement: without JS, or with reduced motion, pages read normally.
  */
-export function ScrollFx() {
+export function ScrollFx({ mode = 'flow' }: { mode?: 'stack' | 'flow' }) {
   const pathname = usePathname()
   useEffect(() => {
     const root = document.documentElement
@@ -38,6 +38,16 @@ export function ScrollFx() {
       if (reduce) return
       const vh = window.innerHeight
       const header = 72
+      if (mode === 'flow') {
+        // hero graph drifts up and turns slightly as the page scrolls
+        const mini = document.querySelector<HTMLElement>('.hero__mini')
+        if (mini) {
+          const y = Math.min(window.scrollY, vh)
+          mini.style.setProperty('--par', `${(-y * 0.25).toFixed(1)}px`)
+          mini.style.setProperty('--rot', `${(y * 0.012).toFixed(2)}deg`)
+        }
+        return
+      }
       for (let i = 0; i < cards.length - 1; i++) {
         const next = cards[i + 1].getBoundingClientRect().top
         const p = Math.min(1, Math.max(0, (vh - next) / (vh - header)))
@@ -60,6 +70,6 @@ export function ScrollFx() {
       if (raf) cancelAnimationFrame(raf)
       cards.forEach((c) => { c.style.transform = ''; c.style.removeProperty('--shade') })
     }
-  }, [pathname])
+  }, [pathname, mode])
   return null
 }
