@@ -4,17 +4,25 @@ import { NextResponse, type NextRequest } from 'next/server'
  * English lives at the root (/trademark-mongolia/), Mongolian under /mn/.
  * Internally every public page is served from app/(frontend)/[lang], so root URLs are rewritten to /en/...
  */
+/**
+ * Builds the Location with a plain URL. NextURL (req.nextUrl) formats paths using the trailingSlash setting and drops the
+ * trailing slash, which on Vercel turned /about/ -> /about into a redirect loop.
+ */
+function redirectTo(req: NextRequest, path: string) {
+  const target = path.endsWith('/') ? path : path + '/'
+  return new NextResponse(null, {
+    status: 301,
+    headers: { Location: target + req.nextUrl.search },
+  })
+}
+
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
   if (pathname === '/en' || pathname.startsWith('/en/')) {
-    const url = req.nextUrl.clone()
-    url.pathname = pathname.slice(3) || '/'
-    return NextResponse.redirect(url, 301)
+    return redirectTo(req, pathname.slice(3) || '/')
   }
   if (!pathname.endsWith('/')) {
-    const url = req.nextUrl.clone()
-    url.pathname = pathname + '/'
-    return NextResponse.redirect(url, 301)
+    return redirectTo(req, pathname + '/')
   }
   if (pathname.startsWith('/mn/')) return NextResponse.next()
   const url = req.nextUrl.clone()
