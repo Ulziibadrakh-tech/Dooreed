@@ -1,5 +1,5 @@
 // Re-uploads every media file (original + resized versions) to Vercel Blob, using the names already stored in the database.
-// Usage (from the project folder): node scripts/repair-blob.mjs <MEDIA_DIR>
+// Usage (from the project folder): node scripts/repair-blob.mjs <MEDIA_DIR>   (set ONLY=<filename> to redo one file)
 import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -47,6 +47,7 @@ const { docs } = await res.json()
 console.log(`${docs.length} media records`)
 let ok = 0, missing = 0, failed = 0
 for (const d of docs) {
+  if (process.env.ONLY && d.filename !== process.env.ONLY) continue
   const local = findLocal(d.filename)
   if (!local) { console.warn('  no local file for', d.filename); missing++; continue }
   const src = path.join(MEDIA_DIR, local)
