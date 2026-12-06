@@ -10,10 +10,8 @@ import { NextResponse, type NextRequest } from 'next/server'
  */
 function redirectTo(req: NextRequest, path: string) {
   const target = path.endsWith('/') ? path : path + '/'
-  return new NextResponse(null, {
-    status: 301,
-    headers: { Location: target + req.nextUrl.search },
-  })
+  // Absolute string URL: middleware rejects relative Location headers, and a string is not re-formatted by NextURL.
+  return NextResponse.redirect(new URL(target + req.nextUrl.search, req.url).toString(), 301)
 }
 
 export function proxy(req: NextRequest) {
