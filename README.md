@@ -1,67 +1,57 @@
-# Payload Blank Template
+# DOOREED website
 
-This template comes configured with the bare minimum to get started on anything you need.
+The public website (English and Mongolian) and the admin panel for DOOREED LLC, built with Next.js 16 and Payload CMS 3.
 
-## Quick start
+- Public site: English at the root (`/trademark-mongolia/`), Mongolian under `/mn/`.
+- Admin panel: `/admin`. Pages are built from sections that can be added, reordered and edited in both languages, with live preview, drafts, version history and scheduled publishing.
+- Appointments: visitors book consultations at `/book-consultation/`; hours, closed days and consultation types are managed in the admin under **Appointments**.
+- SEO: canonical URLs, hreflang, XML sitemap, JSON-LD (LegalService, Person, Article, Breadcrumb, FAQ), per-page SEO fields, and 301 redirects for every old WordPress URL.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Run locally
 
-## Quick Start - local setup
+```bash
+cp .env.example .env        # then set PAYLOAD_SECRET
+pnpm install
+pnpm dev                    # http://localhost:3000 and http://localhost:3000/admin
+```
 
-To spin up this template locally, follow these steps:
+Local development uses a SQLite file (`dooreed.db`). Uploaded files go to `media/` unless S3 storage is configured.
 
-### Clone
+## Import the old WordPress site
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+The export of dooreed.com (December 2026) is in `migration/`. Media files are not in the repository; point `MEDIA_DIR` at the downloaded folder:
 
-### Development
+```bash
+MEDIA_DIR=/path/to/media_files pnpm import:wordpress
+```
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+The import is repeatable: it clears and refills pages, articles, categories, media and redirects. It writes the owner's first password to `.owner-credentials` (git-ignored) and the full old-to-new address list to `migration/redirect-map.csv`.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+## Production
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Set these environment variables on the host:
 
-#### Docker (Optional)
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string (`postgres://…`) |
+| `PAYLOAD_SECRET` | Long random string |
+| `NEXT_PUBLIC_SERVER_URL` | `https://dooreed.com` |
+| `SITE_INDEXABLE` | `true` on the live site only; anything else sends `Disallow: /` in robots.txt |
+| `S3_*` | Cloudflare R2 or S3 bucket for uploads |
+| `SMTP_*`, `EMAIL_FROM` | Outgoing email for booking confirmations and enquiry notifications |
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+Then `pnpm build && pnpm start`. With PostgreSQL, create migrations with `pnpm payload migrate:create` and run `pnpm payload migrate` on deploy.
 
-To do so, follow these steps:
+### Launch checklist
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+1. Import content into the production database and upload media to the bucket.
+2. Point the domain at the new host; keep `https://dooreed.com` as `NEXT_PUBLIC_SERVER_URL`.
+3. Set `SITE_INDEXABLE=true`, then submit `https://dooreed.com/sitemap.xml` in Google Search Console.
+4. Spot-check `migration/redirect-map.csv` against the live site and watch Search Console coverage for two weeks.
 
-## How it works
+## Tests
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+```bash
+pnpm test     # appointment slot logic
+pnpm build    # type-checks and pre-renders every page
+```

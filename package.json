@@ -1,7 +1,7 @@
 {
   "name": "dooreed-web",
   "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
+  "description": "DOOREED website and admin panel (Next.js + Payload CMS)",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -13,13 +13,18 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "test": "pnpm run test:int && pnpm run test:e2e",
-    "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test": "vitest run",
+    "import:wordpress": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import.ts"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/db-sqlite": "3.94.2",
+    "@payloadcms/email-nodemailer": "3.94.2",
     "@payloadcms/next": "3.94.2",
+    "@payloadcms/plugin-redirects": "3.94.2",
+    "@payloadcms/plugin-seo": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-s3": "3.94.2",
     "@payloadcms/ui": "3.94.2",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -28,16 +33,14 @@
     "payload": "3.94.2",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4",
-    "@payloadcms/db-sqlite": "3.94.2"
+    "server-only": "^0.0.1",
+    "sharp": "0.35.4"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "@testing-library/react": "16.3.0",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
     "jsdom": "28.0.0",

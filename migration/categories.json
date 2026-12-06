@@ -1,0 +1,272 @@
+[
+  {
+    "id": 25575246,
+    "count": 0,
+    "description": "Explore how intellectual property supports business strategy, brand development, innovation, commercialization and international expansion.",
+    "link": "https://dooreed.com/category/ip-business/",
+    "name": "IP &amp; BUSINESS",
+    "slug": "ip-business",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/25575246",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=25575246"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191676,
+    "count": 1,
+    "description": "Discover notable intellectual property cases, legal decisions, disputes and emerging developments in intellectual property practice in Mongolia and worldwide.",
+    "link": "https://dooreed.com/category/ip-cases-developments/",
+    "name": "IP CASES &amp; DEVELOPMENTS",
+    "slug": "ip-cases-developments",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/793191676",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=793191676"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191675,
+    "count": 16,
+    "description": "Explore practical insights, professional guidance and informative articles on intellectual property registration, prosecution and protection, including trademarks, patents, utility models and industrial designs.",
+    "link": "https://dooreed.com/category/ip-insights-guides/",
+    "name": "IP INSIGHTS &amp; GUIDES",
+    "slug": "ip-insights-guides",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/793191675",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=793191675"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191684,
+    "count": 17,
+    "description": "Follow the latest news, events, training programs and professional activities in the intellectual property field in Mongolia and internationally, including updates and initiatives involving DOOREED.",
+    "link": "https://dooreed.com/category/ip-news-events/",
+    "name": "IP NEWS &amp; EVENTS",
+    "slug": "ip-news-events",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/793191684",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=793191684"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191673,
+    "count": 3,
+    "description": "Stay informed about the latest intellectual property laws, regulations, policy developments and official updates in Mongolia and internationally.",
+    "link": "https://dooreed.com/category/ip-updates-regulations/",
+    "name": "IP UPDATES &amp; REGULATIONS",
+    "slug": "ip-updates-regulations",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/793191673",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=793191673"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 18964,
+    "count": 0,
+    "description": "",
+    "link": "https://dooreed.com/category/trademarks/",
+    "name": "Trademarks",
+    "slug": "trademarks",
+    "taxonomy": "category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories/18964",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/categories"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?categories=18964"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

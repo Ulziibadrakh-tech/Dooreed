@@ -1,0 +1,1762 @@
+[
+  {
+    "id": 1398328,
+    "count": 8,
+    "description": "Insights on brand protection, trademark strategies and intellectual property considerations for businesses operating in domestic and international markets.",
+    "link": "https://dooreed.com/tag/brand-protection/",
+    "name": "Brand Protection",
+    "slug": "brand-protection",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/1398328",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=1398328"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 316595,
+    "count": 8,
+    "description": "Information on integrating trademark protection and intellectual property considerations into brand development and business strategy.",
+    "link": "https://dooreed.com/tag/brand-strategy/",
+    "name": "Brand Strategy",
+    "slug": "brand-strategy",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/316595",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=316595"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9386,
+    "count": 7,
+    "description": "Updates and insights on copyright protection, related rights, licensing and the legal framework governing creative works.",
+    "link": "https://dooreed.com/tag/copyright/",
+    "name": "Copyright",
+    "slug": "copyright",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9386",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9386"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9657788,
+    "count": 0,
+    "description": "Information on intellectual property protection, trademark registration and IP considerations for businesses entering international markets.",
+    "link": "https://dooreed.com/tag/export-business/",
+    "name": "Export Business",
+    "slug": "export-business",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9657788",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9657788"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 85203,
+    "count": 1,
+    "description": "Insights on franchising, trademark licensing, brand management and intellectual property considerations in franchise business models.",
+    "link": "https://dooreed.com/tag/franchising/",
+    "name": "Franchising",
+    "slug": "franchising",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/85203",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=85203"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 2328395,
+    "count": 2,
+    "description": "Insights on geographical indications, their registration, protection and role in promoting products linked to their geographical origin.",
+    "link": "https://dooreed.com/tag/geographical-indication/",
+    "name": "Geographical Indication",
+    "slug": "geographical-indication",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/2328395",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=2328395"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 5029477,
+    "count": 1,
+    "description": "Information on the Hague System for the International Registration of Industrial Designs, including filing procedures and international protection.",
+    "link": "https://dooreed.com/tag/hague-system/",
+    "name": "Hague System",
+    "slug": "hague-system",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/5029477",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=5029477"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 4087,
+    "count": 1,
+    "description": "Articles on industrial design registration, protection and the legal aspects of protecting product appearance and design innovations.",
+    "link": "https://dooreed.com/tag/industrial-design/",
+    "name": "Industrial Design",
+    "slug": "industrial-design",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/4087",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=4087"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 760429,
+    "count": 5,
+    "description": "Information on industrial property rights, including trademarks, patents, industrial designs and other forms of intellectual property protection.",
+    "link": "https://dooreed.com/tag/industrial-property/",
+    "name": "Industrial Property",
+    "slug": "industrial-property",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/760429",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=760429"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 186,
+    "count": 1,
+    "description": "Articles on innovation, intellectual property protection and the role of IP rights in supporting technological and business development.",
+    "link": "https://dooreed.com/tag/innovation/",
+    "name": "Innovation",
+    "slug": "innovation",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/186",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=186"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3482477,
+    "count": 1,
+    "description": "News, insights and updates on the International Trademark Association (INTA), its activities, events and global trademark developments.",
+    "link": "https://dooreed.com/tag/inta/",
+    "name": "INTA",
+    "slug": "inta",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/3482477",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=3482477"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 18335,
+    "count": 0,
+    "description": "Articles and insights on intellectual property rights, protection, management and commercialization in Mongolia and internationally.",
+    "link": "https://dooreed.com/tag/intellectual-property/",
+    "name": "Intellectual Property",
+    "slug": "intellectual-property",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/18335",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=18335"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 159039061,
+    "count": 8,
+    "description": "Insights on international intellectual property treaties, conventions and legal frameworks governing cross-border IP protection.",
+    "link": "https://dooreed.com/tag/international-ip-law/",
+    "name": "International IP Law",
+    "slug": "international-ip-law",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/159039061",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=159039061"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 11275978,
+    "count": 23,
+    "description": "Articles and resources promoting awareness and understanding of intellectual property rights and their importance for businesses and individuals.",
+    "link": "https://dooreed.com/tag/ip-awareness/",
+    "name": "IP Awareness",
+    "slug": "ip-awareness",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/11275978",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=11275978"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 20724663,
+    "count": 2,
+    "description": "Insights on intellectual property commercialization, licensing, valuation and the strategic use of IP assets.",
+    "link": "https://dooreed.com/tag/ip-commercialization/",
+    "name": "IP Commercialization",
+    "slug": "ip-commercialization",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/20724663",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=20724663"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191836,
+    "count": 6,
+    "description": "Professional insights on intellectual property consultations, rights assessment, protection strategies and IP-related legal considerations.",
+    "link": "https://dooreed.com/tag/ip-consultation/",
+    "name": "IP Consultation",
+    "slug": "ip-consultation",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/793191836",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=793191836"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 22616728,
+    "count": 1,
+    "description": "Insights on intellectual property due diligence, IP asset assessment and legal considerations in business transactions.",
+    "link": "https://dooreed.com/tag/ip-due-diligence/",
+    "name": "IP Due Diligence",
+    "slug": "ip-due-diligence",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/22616728",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=22616728"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 6392439,
+    "count": 1,
+    "description": "Information on intellectual property enforcement, infringement prevention, dispute resolution and available legal remedies.",
+    "link": "https://dooreed.com/tag/ip-enforcement/",
+    "name": "IP Enforcement",
+    "slug": "ip-enforcement",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/6392439",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=6392439"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 802356,
+    "count": 7,
+    "description": "Updates on intellectual property conferences, seminars, workshops, training programs and professional events.",
+    "link": "https://dooreed.com/tag/ip-events/",
+    "name": "IP Events",
+    "slug": "ip-events",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/802356",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=802356"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 5029152,
+    "count": 7,
+    "description": "Insights and guidance on intellectual property management, including IP portfolio management, strategic planning, asset evaluation, risk management and the effective use of intellectual property in business operations.",
+    "link": "https://dooreed.com/tag/ip-management/",
+    "name": "IP Management",
+    "slug": "ip-management",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/5029152",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=5029152"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3257081,
+    "count": 18,
+    "description": "Guidance on protecting intellectual property rights, managing potential risks and safeguarding business assets.",
+    "link": "https://dooreed.com/tag/ip-protection/",
+    "name": "IP Protection",
+    "slug": "ip-protection",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/3257081",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=3257081"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 304498577,
+    "count": 6,
+    "description": "Updates on intellectual property regulations, administrative procedures and legal developments affecting IP rights holders.",
+    "link": "https://dooreed.com/tag/ip-regulations/",
+    "name": "IP Regulations",
+    "slug": "ip-regulations",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/304498577",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=304498577"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 26065235,
+    "count": 11,
+    "description": "Information on developing intellectual property strategies, managing IP portfolios and aligning IP protection with business objectives.",
+    "link": "https://dooreed.com/tag/ip-strategy/",
+    "name": "IP Strategy",
+    "slug": "ip-strategy",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/26065235",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=26065235"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 25220081,
+    "count": 7,
+    "description": "Information on intellectual property training programs, professional development and educational activities.",
+    "link": "https://dooreed.com/tag/ip-training/",
+    "name": "IP Training",
+    "slug": "ip-training",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/25220081",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=25220081"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 137213,
+    "count": 5,
+    "description": "Information on intellectual property licensing, contractual arrangements and the commercial use of protected IP rights.",
+    "link": "https://dooreed.com/tag/licensing/",
+    "name": "Licensing",
+    "slug": "licensing",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/137213",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=137213"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 78084037,
+    "count": 0,
+    "description": "Information on the Madrid System for the international registration of trademarks, including procedures, requirements and developments.",
+    "link": "https://dooreed.com/tag/madrid-system/",
+    "name": "Madrid System",
+    "slug": "madrid-system",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/78084037",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=78084037"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 793191854,
+    "count": 15,
+    "description": "Updates and insights on Mongolia's intellectual property legislation, regulations and administrative practices.",
+    "link": "https://dooreed.com/tag/mongolian-ip-law/",
+    "name": "Mongolian IP Law",
+    "slug": "mongolian-ip-law",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/793191854",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=793191854"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9384,
+    "count": 4,
+    "description": "Articles and updates on patent applications, patent drafting, patent prosecution and protection of inventions in Mongolia and abroad.",
+    "link": "https://dooreed.com/tag/patent/",
+    "name": "Patent",
+    "slug": "patent",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9384",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9384"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 6296404,
+    "count": 2,
+    "description": "Information on patent application procedures, filing requirements and patent prosecution in Mongolia.",
+    "link": "https://dooreed.com/tag/patent-application/",
+    "name": "Patent Application",
+    "slug": "patent-application",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/6296404",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=6296404"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 2031421,
+    "count": 1,
+    "description": "Insights on patent specification preparation, claims drafting and technical and legal requirements for patent applications.",
+    "link": "https://dooreed.com/tag/patent-drafting/",
+    "name": "Patent Drafting",
+    "slug": "patent-drafting",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/2031421",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=2031421"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9664041,
+    "count": 1,
+    "description": "Information on patent translation, technical terminology and professional review of patent documents for filing in Mongolia.",
+    "link": "https://dooreed.com/tag/patent-translation/",
+    "name": "Patent Translation",
+    "slug": "patent-translation",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9664041",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9664041"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 166595642,
+    "count": 0,
+    "description": "Updates and guidance on the Patent Cooperation Treaty (PCT) system, international patent applications and related procedures.",
+    "link": "https://dooreed.com/tag/pct-system/",
+    "name": "PCT System",
+    "slug": "pct-system",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/166595642",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=166595642"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 172582,
+    "count": 1,
+    "description": "Information on technology transfer, intellectual property licensing and commercialization of technological innovations.",
+    "link": "https://dooreed.com/tag/technology-transfer/",
+    "name": "Technology Transfer",
+    "slug": "technology-transfer",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/172582",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=172582"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9387,
+    "count": 0,
+    "description": "Information on trade secret protection, confidential business information and the legal measures available to safeguard commercial know-how.",
+    "link": "https://dooreed.com/tag/trade-secrets/",
+    "name": "Trade Secrets",
+    "slug": "trade-secrets",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9387",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9387"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9385,
+    "count": 12,
+    "description": "Information and insights on trademark registration, protection, searches, renewals and enforcement in Mongolia and internationally.",
+    "link": "https://dooreed.com/tag/trademark/",
+    "name": "Trademark",
+    "slug": "trademark",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/9385",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=9385"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 610164,
+    "count": 10,
+    "description": "Guidance and updates on trademark registration procedures, application requirements and trademark protection in Mongolia and abroad.",
+    "link": "https://dooreed.com/tag/trademark-registration/",
+    "name": "Trademark Registration",
+    "slug": "trademark-registration",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/610164",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=610164"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 32387020,
+    "count": 2,
+    "description": "Updates and guidance on trademark renewal procedures, deadlines and maintaining trademark protection.",
+    "link": "https://dooreed.com/tag/trademark-renewal/",
+    "name": "Trademark Renewal",
+    "slug": "trademark-renewal",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/32387020",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=32387020"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 1191172,
+    "count": 3,
+    "description": "Information on trademark searches, clearance procedures and assessing potential conflicts before filing a trademark application.",
+    "link": "https://dooreed.com/tag/trademark-search/",
+    "name": "Trademark Search",
+    "slug": "trademark-search",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/1191172",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=1191172"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 4567482,
+    "count": 0,
+    "description": "Information on utility model applications, registration requirements and protection of technical innovations.",
+    "link": "https://dooreed.com/tag/utility-model/",
+    "name": "Utility Model",
+    "slug": "utility-model",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/4567482",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=4567482"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 62224,
+    "count": 7,
+    "description": "News and updates on the World Intellectual Property Organization (WIPO), its initiatives, international treaties and intellectual property systems.",
+    "link": "https://dooreed.com/tag/wipo/",
+    "name": "WIPO",
+    "slug": "wipo",
+    "taxonomy": "post_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags/62224",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/tags"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/taxonomies/post_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://dooreed.com/wp-json/wp/v2/posts?tags=62224"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

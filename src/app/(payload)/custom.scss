@@ -1,0 +1,124 @@
+/* DOOREED admin: calm, Apple-like presentation of the Payload admin. */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 16px;
+  --accent: #0071e3;
+}
+
+html[data-theme='light'] {
+  --theme-bg: #f5f5f7;
+  --theme-input-bg: #ffffff;
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f2f2f4;
+  --theme-elevation-100: #e8e8ed;
+  --theme-elevation-150: #dcdce1;
+  --theme-success-500: #0071e3;
+  --theme-success-400: #2a8cf0;
+  --theme-success-100: #e6f1fc;
+  --theme-text: #1d1d1f;
+}
+
+html[data-theme='dark'] {
+  --theme-bg: #000000;
+  --theme-elevation-0: #1c1c1e;
+  --theme-elevation-50: #242426;
+  --theme-elevation-100: #2c2c2e;
+  --theme-input-bg: #1c1c1e;
+  --theme-success-500: #2997ff;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.003em;
+}
+
+/* Sidebar: translucent, light, generous spacing */
+.nav {
+  background: color-mix(in srgb, var(--theme-elevation-0) 72%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid var(--theme-elevation-100);
+}
+.nav-group__toggle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+.nav__link {
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.nav__link:hover,
+.nav__link.active {
+  background: var(--theme-elevation-50);
+}
+
+/* Large, clear titles */
+.doc-header__title,
+.list-header h1,
+.collection-list .list-header__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Rounded cards and inputs */
+.card,
+.collection-list table,
+.table,
+.dashboard .card {
+  border-radius: var(--style-radius-l);
+  border: 1px solid var(--theme-elevation-100);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.field-type input,
+.field-type textarea,
+.react-select .rs__control {
+  border-radius: 10px !important;
+}
+.field-type input:focus,
+.field-type textarea:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--accent);
+}
+
+/* Buttons: pill-shaped, blue primary like macOS */
+.btn {
+  border-radius: 980px;
+  font-weight: 500;
+}
+.btn--style-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn--style-primary:hover {
+  background: #0077ed;
+}
+
+.blocks-field__row,
+.array-field__row,
+.collapsible {
+  border-radius: 12px;
+}
+
+.dr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-elevation-100);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--theme-text);
+}
+.dr-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
