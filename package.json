@@ -14,7 +14,8 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "vitest run",
-    "import:wordpress": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import.ts"
+    "update:social": "node scripts/fix-sqlite-schema.mjs && payload run src/seed/update-social.ts",
+    "import:wordpress": "cross-env SQLITE_PUSH=true NODE_OPTIONS=--no-deprecation payload run src/seed/import.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

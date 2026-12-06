@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import type { Locale } from '@/lib/site'
 import { t } from '@/lib/i18n'
-import { getAvailability, getConsultationTypes, listPosts } from '@/lib/data'
+import { getAvailability, getConsultationTypes, getSettings, listPosts } from '@/lib/data'
 import { localizeHref } from './href'
 import { Img, type MediaDoc } from './Media'
 import { RichText } from './RichText'
@@ -11,6 +11,8 @@ import { ContactForm } from './ContactForm'
 import { Booking } from './Booking'
 import { NodeGraph } from './NodeGraph'
 import { ScrollFx } from './fx/ScrollFx'
+import { SocialLinks } from './SocialLinks'
+import { ClockIcon, MailIcon, PhoneIcon, PinIcon, practiceIconFor } from './Icons'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type B = Record<string, any> & { blockType: string; id?: string }
@@ -114,6 +116,10 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
             {(b.items || []).map((it: any, i: number) => {
               const inner = (
                 <>
+                  {(() => {
+                    const Ico = practiceIconFor(it)
+                    return Ico ? <span className="numgrid__icon"><Ico size={40} /></span> : null
+                  })()}
                   <span className="numgrid__n">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{it.title}</h3>
                   {it.text ? <p>{it.text}</p> : null}
@@ -250,13 +256,38 @@ async function Block({ b, locale, index, h1Done }: { b: B; locale: Locale; index
           </div>
         </section>
       )
-    case 'contactForm':
+    case 'contactForm': {
+      const s = await getSettings(locale)
+      const mn = locale === 'mn'
       return (
         <Section label={num} title={b.heading}>
           {b.intro ? <p className="lead" style={{ marginBottom: 'var(--space-m)' }}>{b.intro}</p> : null}
-          <ContactForm d={d} locale={locale} />
+          <div className="contact">
+            <div className="contact__form">
+              <ContactForm d={d} locale={locale} />
+            </div>
+            <aside className="contact__info" aria-label={mn ? 'Холбоо барих мэдээлэл' : 'Contact details'}>
+              <ul className="contact__list">
+                {s?.email ? (
+                  <li><MailIcon /><div><span>{mn ? 'И-мэйл' : 'Email'}</span><a href={`mailto:${s.email}`}>{s.email}</a></div></li>
+                ) : null}
+                {s?.phone ? (
+                  <li><PhoneIcon /><div><span>{mn ? 'Утас' : 'Phone'}</span><a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></div></li>
+                ) : null}
+                {s?.address ? (
+                  <li><PinIcon /><div><span>{mn ? 'Хаяг' : 'Office'}</span>{s.mapUrl ? <a href={s.mapUrl} target="_blank" rel="noopener" style={{ whiteSpace: 'pre-line' }}>{s.address}</a> : <address style={{ whiteSpace: 'pre-line', fontStyle: 'normal' }}>{s.address}</address>}</div></li>
+                ) : null}
+                {s?.officeHours ? (
+                  <li><ClockIcon /><div><span>{mn ? 'Ажлын цаг' : 'Office hours'}</span>{s.officeHours}</div></li>
+                ) : null}
+              </ul>
+              <p className="contact__follow">{mn ? 'Биднийг дагаарай' : 'Follow DOOREED'}</p>
+              <SocialLinks s={s} labels />
+            </aside>
+          </div>
         </Section>
       )
+    }
     case 'booking': {
       const [types, av] = await Promise.all([getConsultationTypes(locale), getAvailability()])
       return (

@@ -5,7 +5,7 @@ import { revalidateAll } from '../hooks/revalidate'
 export const Categories: CollectionConfig = {
   slug: 'categories',
   labels: { singular: 'Category', plural: 'Categories' },
-  admin: { useAsTitle: 'title', group: 'Insights', defaultColumns: ['title', 'slug'] },
+  admin: { useAsTitle: 'title', group: 'Advanced / Нэмэлт', defaultColumns: ['title', 'slug'] },
   access: { read: () => true, create: canEdit, update: canEdit, delete: canEdit },
   hooks: { afterChange: [revalidateAll] },
   fields: [

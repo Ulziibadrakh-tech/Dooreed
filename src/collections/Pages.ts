@@ -10,7 +10,8 @@ export const Pages: CollectionConfig = {
   labels: { singular: 'Page', plural: 'Pages' },
   admin: {
     useAsTitle: 'title',
-    group: 'Content',
+    description: 'The pages of the website: home, services, about, contact. Open one to edit its sections. Switch English / Монгол with the language menu at the top. / Вэбсайтын хуудсууд.',
+    group: 'Website / Вэбсайт',
     defaultColumns: ['title', 'slug', 'languages', '_status', 'updatedAt'],
     livePreview: {
       url: ({ data, locale }) => {
@@ -32,13 +33,15 @@ export const Pages: CollectionConfig = {
       type: 'tabs',
       tabs: [
         {
-          label: 'Sections',
+          label: 'Sections / Хэсгүүд',
           fields: [
             {
               name: 'layout',
               type: 'blocks',
-              blocks: pageBlocks,
-              admin: { initCollapsed: true, description: 'Add, reorder or remove the sections of this page.' },
+              label: 'Page sections',
+              labels: { singular: 'Section', plural: 'Sections' },
+              blocks: pageBlocks.map((b) => ({ ...b, admin: { ...b.admin, components: { ...b.admin?.components, Label: '/admin/BlockLabel#BlockLabel' } } })),
+              admin: { initCollapsed: true, description: 'Each row is one section of the page, top to bottom. Click a row to edit it, drag ⠿ to reorder, or press "Add Section" to add a new one.' },
             },
           ],
         },

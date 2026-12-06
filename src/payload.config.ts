@@ -32,7 +32,8 @@ const dirname = path.dirname(filename)
 const dbUrl = process.env.DATABASE_URL || 'file:./dooreed.db'
 const db = dbUrl.startsWith('postgres')
   ? postgresAdapter({ pool: { connectionString: dbUrl } })
-  : sqliteAdapter({ client: { url: dbUrl } })
+  : // Local SQLite preview: schema changes are applied by scripts/fix-sqlite-schema.mjs
+    sqliteAdapter({ client: { url: dbUrl }, push: process.env.SQLITE_PUSH === 'true' })
 
 const useS3 = Boolean(process.env.S3_BUCKET)
 
@@ -40,6 +41,7 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
+    avatar: 'default',
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
       titleSuffix: ' · DOOREED Admin',
@@ -50,7 +52,7 @@ export default buildConfig({
         Logo: '/admin/Logo#Logo',
         Icon: '/admin/Icon#Icon',
       },
-      beforeDashboard: ['/admin/Welcome#Welcome'],
+      views: { dashboard: { Component: '/admin/Dashboard#Dashboard' } },
     },
     livePreview: {
       breakpoints: [
@@ -70,9 +72,10 @@ export default buildConfig({
   },
   i18n: {
     fallbackLanguage: 'en',
+    translations: { en: { general: { locale: 'Language / Хэл' } } },
   },
-  collections: [Pages, Posts, Categories, Media, Bookings, ConsultationTypes, Enquiries, Users],
-  globals: [Settings, Navigation, Availability],
+  collections: [Bookings, Enquiries, Pages, Posts, Media, ConsultationTypes, Users, Categories],
+  globals: [Navigation, Availability, Settings],
   endpoints: [...bookingEndpoints, enquiryEndpoint],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -106,7 +109,7 @@ export default buildConfig({
       collections: ['pages', 'posts'],
       redirectTypes: ['301', '302'],
       overrides: {
-        admin: { group: 'SEO', description: 'Old addresses that forward visitors and Google to the right page.' },
+        admin: { group: 'Advanced / Нэмэлт', description: 'Old addresses that forward visitors and Google to the right page. You rarely need to change these.' },
         hooks: { afterChange: [revalidateAll] },
       },
     }),

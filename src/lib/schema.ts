@@ -1,7 +1,7 @@
 import { SITE_URL, type Locale } from './site'
 
 export function organizationSchema(s: Record<string, unknown> | null | undefined, locale: Locale) {
-  const sameAs = [s?.facebook, s?.linkedin, s?.medium].filter(Boolean)
+  const sameAs = [s?.linkedin, s?.instagram, s?.facebook, s?.medium].filter(Boolean)
   return {
     '@context': 'https://schema.org',
     '@type': ['LegalService', 'Organization'],

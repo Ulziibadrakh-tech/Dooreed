@@ -17,8 +17,8 @@ const link = (name: string, label: string): Field => ({
 
 export const HeroBlock: Block = {
   slug: 'hero',
-  labels: { singular: 'Opening section', plural: 'Opening sections' },
-  imageURL: undefined,
+  imageURL: '/admin/blocks/hero.svg',
+  labels: { singular: 'Opening section / Нүүр хэсэг', plural: 'Opening sections' },
   fields: [
     {
       name: 'variant',
@@ -40,7 +40,8 @@ export const HeroBlock: Block = {
 
 export const PracticeGridBlock: Block = {
   slug: 'practiceGrid',
-  labels: { singular: 'Numbered grid', plural: 'Numbered grids' },
+  imageURL: '/admin/blocks/practiceGrid.svg',
+  labels: { singular: 'Service cards / Үйлчилгээний жагсаалт', plural: 'Service cards' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'intro', type: 'textarea', localized: true },
@@ -51,7 +52,24 @@ export const PracticeGridBlock: Block = {
       fields: [
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'text', type: 'textarea', localized: true },
-        { name: 'href', type: 'text' },
+        { type: 'row', fields: [
+          { name: 'href', type: 'text', label: 'Link (optional)' },
+          {
+            name: 'icon',
+            type: 'select',
+            label: 'Icon',
+            admin: { description: 'Leave empty to choose automatically from the title.' },
+            options: [
+              { label: 'Trademark', value: 'trademark' },
+              { label: 'Search', value: 'search' },
+              { label: 'Patent', value: 'patent' },
+              { label: 'Utility model', value: 'utility' },
+              { label: 'Industrial design', value: 'design' },
+              { label: 'Strategy / training', value: 'strategy' },
+              { label: 'Copyright', value: 'copyright' },
+            ],
+          },
+        ] },
       ],
     },
   ],
@@ -59,7 +77,8 @@ export const PracticeGridBlock: Block = {
 
 export const FactsBlock: Block = {
   slug: 'facts',
-  labels: { singular: 'Key facts', plural: 'Key facts' },
+  imageURL: '/admin/blocks/facts.svg',
+  labels: { singular: 'Key facts / Гол баримтууд', plural: 'Key facts' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'intro', type: 'textarea', localized: true },
@@ -76,7 +95,8 @@ export const FactsBlock: Block = {
 
 export const ProfileBlock: Block = {
   slug: 'profile',
-  labels: { singular: 'Person profile', plural: 'Person profiles' },
+  imageURL: '/admin/blocks/profile.svg',
+  labels: { singular: 'Person profile / Танилцуулга', plural: 'Person profiles' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'name', type: 'text', required: true, localized: true },
@@ -89,7 +109,8 @@ export const ProfileBlock: Block = {
 
 export const LatestInsightsBlock: Block = {
   slug: 'latestInsights',
-  labels: { singular: 'Latest articles', plural: 'Latest articles' },
+  imageURL: '/admin/blocks/latestInsights.svg',
+  labels: { singular: 'Latest articles / Сүүлийн нийтлэл', plural: 'Latest articles' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'count', type: 'number', defaultValue: 3, min: 1, max: 12 },
@@ -99,7 +120,8 @@ export const LatestInsightsBlock: Block = {
 
 export const StepsBlock: Block = {
   slug: 'steps',
-  labels: { singular: 'Steps', plural: 'Steps' },
+  imageURL: '/admin/blocks/steps.svg',
+  labels: { singular: 'Steps / Алхамууд', plural: 'Steps' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'intro', type: 'textarea', localized: true },
@@ -116,7 +138,8 @@ export const StepsBlock: Block = {
 
 export const FAQBlock: Block = {
   slug: 'faq',
-  labels: { singular: 'Questions and answers', plural: 'Questions and answers' },
+  imageURL: '/admin/blocks/faq.svg',
+  labels: { singular: 'Questions and answers / Асуулт, хариулт', plural: 'Questions and answers' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     {
@@ -132,7 +155,8 @@ export const FAQBlock: Block = {
 
 export const CTABlock: Block = {
   slug: 'cta',
-  labels: { singular: 'Invitation', plural: 'Invitations' },
+  imageURL: '/admin/blocks/cta.svg',
+  labels: { singular: 'Invitation banner / Урилга', plural: 'Invitation banners' },
   fields: [
     { name: 'heading', type: 'text', localized: true, required: true },
     { name: 'text', type: 'textarea', localized: true },
@@ -143,7 +167,8 @@ export const CTABlock: Block = {
 
 export const ContentBlock: Block = {
   slug: 'content',
-  labels: { singular: 'Text', plural: 'Text' },
+  imageURL: '/admin/blocks/content.svg',
+  labels: { singular: 'Text / Текст', plural: 'Text' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'body', type: 'richText', localized: true },
@@ -161,7 +186,8 @@ export const ContentBlock: Block = {
 
 export const ContactFormBlock: Block = {
   slug: 'contactForm',
-  labels: { singular: 'Contact form', plural: 'Contact forms' },
+  imageURL: '/admin/blocks/contactForm.svg',
+  labels: { singular: 'Contact form / Холбоо барих', plural: 'Contact forms' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'intro', type: 'textarea', localized: true },
@@ -170,7 +196,8 @@ export const ContactFormBlock: Block = {
 
 export const BookingBlock: Block = {
   slug: 'booking',
-  labels: { singular: 'Appointment booking', plural: 'Appointment booking' },
+  imageURL: '/admin/blocks/booking.svg',
+  labels: { singular: 'Appointment booking / Цаг захиалах', plural: 'Appointment booking' },
   fields: [
     { name: 'heading', type: 'text', localized: true },
     { name: 'intro', type: 'textarea', localized: true },

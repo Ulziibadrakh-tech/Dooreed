@@ -7,7 +7,7 @@ export const Bookings: CollectionConfig = {
   labels: { singular: 'Appointment', plural: 'Appointments' },
   admin: {
     useAsTitle: 'name',
-    group: 'Appointments',
+    group: 'Inbox / Ирсэн',
     defaultColumns: ['start', 'name', 'consultationType', 'status'],
     description: 'Consultations booked through the website. Change the status to confirm, move or cancel; the client is emailed automatically.',
     listSearchableFields: ['name', 'email', 'company'],

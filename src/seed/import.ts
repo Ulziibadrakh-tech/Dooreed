@@ -542,6 +542,8 @@ async function main() {
       firmName: 'DOOREED LLC',
       email: 'ip@dooreed.com',
       officeHours: 'Monday to Friday, 9:00 to 18:00 (Ulaanbaatar time)',
+      linkedin: 'https://www.linkedin.com/company/dooreed-ip/',
+      instagram: 'https://www.instagram.com/dooreed_ip/',
       facebook: 'https://www.facebook.com/dooreed',
       medium: 'https://dooreed.medium.com',
       defaultDescription: homeMeta.description || 'DOOREED provides professional intellectual property services in Mongolia.',

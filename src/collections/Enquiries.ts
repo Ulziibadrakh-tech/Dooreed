@@ -3,12 +3,12 @@ import { canEdit, isLoggedIn } from '../access'
 
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
-  labels: { singular: 'Enquiry', plural: 'Enquiries' },
+  labels: { singular: 'Message', plural: 'Messages' },
   admin: {
     useAsTitle: 'name',
-    group: 'Inbox',
+    group: 'Inbox / Ирсэн',
     defaultColumns: ['name', 'subject', 'status', 'createdAt'],
-    description: 'Messages sent through the website contact form.',
+    description: 'Messages sent through the website contact form. Open one to read it, then set its status to Replied. / Вэбсайтаар ирсэн захидлууд.',
   },
   access: { read: isLoggedIn, create: () => false, update: canEdit, delete: canEdit },
   defaultSort: '-createdAt',

@@ -67,14 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    bookings: Booking;
+    enquiries: Enquiry;
     pages: Page;
     posts: Post;
-    categories: Category;
     media: Media;
-    bookings: Booking;
     'consultation-types': ConsultationType;
-    enquiries: Enquiry;
     users: User;
+    categories: Category;
     redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -84,14 +84,14 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
-    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    bookings: BookingsSelect<false> | BookingsSelect<true>;
     'consultation-types': ConsultationTypesSelect<false> | ConsultationTypesSelect<true>;
-    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -104,14 +104,14 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'mn') | ('en' | 'mn')[];
   globals: {
-    settings: Setting;
     navigation: Navigation;
     availability: Availability;
+    settings: Setting;
   };
   globalsSelect: {
-    settings: SettingsSelect<false> | SettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     availability: AvailabilitySelect<false> | AvailabilitySelect<true>;
+    settings: SettingsSelect<false> | SettingsSelect<true>;
   };
   locale: 'en' | 'mn';
   widgets: {
@@ -148,6 +148,90 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Consultations booked through the website. Change the status to confirm, move or cancel; the client is emailed automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: number;
+  status: 'requested' | 'confirmed' | 'cancelled' | 'completed';
+  start: string;
+  end: string;
+  consultationType: number | ConsultationType;
+  name: string;
+  company?: string | null;
+  email: string;
+  phone?: string | null;
+  country?: string | null;
+  clientTimezone?: string | null;
+  topic?: string | null;
+  /**
+   * Video link sent to the client when you confirm.
+   */
+  meetingLink?: string | null;
+  locale?: string | null;
+  manageToken?: string | null;
+  /**
+   * Internal notes, never shown to the client.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The kinds of meeting visitors can book.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consultation-types".
+ */
+export interface ConsultationType {
+  id: number;
+  title: string;
+  description?: string | null;
+  durationMinutes: number;
+  mode: 'video' | 'phone' | 'office';
+  /**
+   * Optional, e.g. "Free" or "150,000 MNT".
+   */
+  price?: string | null;
+  /**
+   * Optional fixed video link sent in the confirmation (Zoom, Google Meet, Teams).
+   */
+  meetingLink?: string | null;
+  active?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Messages sent through the website contact form. Open one to read it, then set its status to Replied. / Вэбсайтаар ирсэн захидлууд.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  status?: ('new' | 'replied' | 'closed') | null;
+  name: string;
+  company?: string | null;
+  email: string;
+  phone?: string | null;
+  country?: string | null;
+  subject?: string | null;
+  message: string;
+  locale?: string | null;
+  page?: string | null;
+  /**
+   * Internal notes, never shown to the client.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The pages of the website: home, services, about, contact. Open one to edit its sections. Switch English / Монгол with the language menu at the top. / Вэбсайтын хуудсууд.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -166,7 +250,7 @@ export interface Page {
    */
   languages: ('en' | 'mn')[];
   /**
-   * Add, reorder or remove the sections of this page.
+   * Each row is one section of the page, top to bottom. Click a row to edit it, drag ⠿ to reorder, or press "Add Section" to add a new one.
    */
   layout?:
     | (
@@ -208,6 +292,10 @@ export interface Page {
                   title: string;
                   text?: string | null;
                   href?: string | null;
+                  /**
+                   * Leave empty to choose automatically from the title.
+                   */
+                  icon?: ('trademark' | 'search' | 'patent' | 'utility' | 'design' | 'strategy' | 'copyright') | null;
                   id?: string | null;
                 }[]
               | null;
@@ -370,7 +458,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Drag images, PDFs or posters here. Images are resized and compressed automatically.
+ * Drag photos, posters or PDFs here. Images are resized and compressed automatically. / Зураг, PDF файлаа энд чирж оруулна.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -441,6 +529,8 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * News and insights. Click "Create new" to write one. Save a draft any time; press Publish when it is ready. / Нийтлэл, мэдээ.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -494,88 +584,6 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Consultations booked through the website. Change the status to confirm, move or cancel; the client is emailed automatically.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookings".
- */
-export interface Booking {
-  id: number;
-  status: 'requested' | 'confirmed' | 'cancelled' | 'completed';
-  start: string;
-  end: string;
-  consultationType: number | ConsultationType;
-  name: string;
-  company?: string | null;
-  email: string;
-  phone?: string | null;
-  country?: string | null;
-  clientTimezone?: string | null;
-  topic?: string | null;
-  /**
-   * Video link sent to the client when you confirm.
-   */
-  meetingLink?: string | null;
-  locale?: string | null;
-  manageToken?: string | null;
-  /**
-   * Internal notes, never shown to the client.
-   */
-  notes?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * The kinds of meeting visitors can book.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consultation-types".
- */
-export interface ConsultationType {
-  id: number;
-  title: string;
-  description?: string | null;
-  durationMinutes: number;
-  mode: 'video' | 'phone' | 'office';
-  /**
-   * Optional, e.g. "Free" or "150,000 MNT".
-   */
-  price?: string | null;
-  /**
-   * Optional fixed video link sent in the confirmation (Zoom, Google Meet, Teams).
-   */
-  meetingLink?: string | null;
-  active?: boolean | null;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Messages sent through the website contact form.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enquiries".
- */
-export interface Enquiry {
-  id: number;
-  status?: ('new' | 'replied' | 'closed') | null;
-  name: string;
-  company?: string | null;
-  email: string;
-  phone?: string | null;
-  country?: string | null;
-  subject?: string | null;
-  message: string;
-  locale?: string | null;
-  page?: string | null;
-  /**
-   * Internal notes, never shown to the client.
-   */
-  notes?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -604,7 +612,7 @@ export interface User {
   collection: 'users';
 }
 /**
- * Old addresses that forward visitors and Google to the right page.
+ * Old addresses that forward visitors and Google to the right page. You rarely need to change these.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
@@ -746,6 +754,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'bookings';
+        value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -754,28 +770,20 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
-        relationTo: 'categories';
-        value: number | Category;
-      } | null)
-    | ({
         relationTo: 'media';
         value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'bookings';
-        value: number | Booking;
       } | null)
     | ({
         relationTo: 'consultation-types';
         value: number | ConsultationType;
       } | null)
     | ({
-        relationTo: 'enquiries';
-        value: number | Enquiry;
-      } | null)
-    | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -825,6 +833,48 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  status?: T;
+  start?: T;
+  end?: T;
+  consultationType?: T;
+  name?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  country?: T;
+  clientTimezone?: T;
+  topic?: T;
+  meetingLink?: T;
+  locale?: T;
+  manageToken?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  country?: T;
+  subject?: T;
+  message?: T;
+  locale?: T;
+  page?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
@@ -868,6 +918,7 @@ export interface PagesSelect<T extends boolean = true> {
                     title?: T;
                     text?: T;
                     href?: T;
+                    icon?: T;
                     id?: T;
                   };
               id?: T;
@@ -1027,17 +1078,6 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
- */
-export interface CategoriesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  description?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1101,29 +1141,6 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookings_select".
- */
-export interface BookingsSelect<T extends boolean = true> {
-  status?: T;
-  start?: T;
-  end?: T;
-  consultationType?: T;
-  name?: T;
-  company?: T;
-  email?: T;
-  phone?: T;
-  country?: T;
-  clientTimezone?: T;
-  topic?: T;
-  meetingLink?: T;
-  locale?: T;
-  manageToken?: T;
-  notes?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "consultation-types_select".
  */
 export interface ConsultationTypesSelect<T extends boolean = true> {
@@ -1135,25 +1152,6 @@ export interface ConsultationTypesSelect<T extends boolean = true> {
   meetingLink?: T;
   active?: T;
   order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enquiries_select".
- */
-export interface EnquiriesSelect<T extends boolean = true> {
-  status?: T;
-  name?: T;
-  company?: T;
-  email?: T;
-  phone?: T;
-  country?: T;
-  subject?: T;
-  message?: T;
-  locale?: T;
-  page?: T;
-  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1181,6 +1179,17 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1271,36 +1280,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Contact details and notices used across the whole site.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "settings".
- */
-export interface Setting {
-  id: number;
-  firmName?: string | null;
-  email?: string | null;
-  phone?: string | null;
-  address?: string | null;
-  mapUrl?: string | null;
-  officeHours?: string | null;
-  /**
-   * Where new enquiries and appointment requests are sent. Defaults to the email above.
-   */
-  notifyEmail?: string | null;
-  facebook?: string | null;
-  linkedin?: string | null;
-  medium?: string | null;
-  noticeEnabled?: boolean | null;
-  noticeText?: string | null;
-  noticeHref?: string | null;
-  defaultDescription?: string | null;
-  defaultShareImage?: (number | null) | Media;
-  googleVerification?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * The top menu and the footer links.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1382,29 +1361,38 @@ export interface Availability {
   createdAt?: string | null;
 }
 /**
+ * Email, phone, address, social media and notices used across the whole site. / Компанийн холбоо барих мэдээлэл, сошиал хаягууд.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "settings_select".
+ * via the `definition` "settings".
  */
-export interface SettingsSelect<T extends boolean = true> {
-  firmName?: T;
-  email?: T;
-  phone?: T;
-  address?: T;
-  mapUrl?: T;
-  officeHours?: T;
-  notifyEmail?: T;
-  facebook?: T;
-  linkedin?: T;
-  medium?: T;
-  noticeEnabled?: T;
-  noticeText?: T;
-  noticeHref?: T;
-  defaultDescription?: T;
-  defaultShareImage?: T;
-  googleVerification?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+export interface Setting {
+  id: number;
+  firmName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  /**
+   * Shown on the Contact page and in the footer. Write it in each language.
+   */
+  address?: string | null;
+  mapUrl?: string | null;
+  officeHours?: string | null;
+  /**
+   * Where new enquiries and appointment requests are sent. Defaults to the email above.
+   */
+  notifyEmail?: string | null;
+  facebook?: string | null;
+  linkedin?: string | null;
+  medium?: string | null;
+  instagram?: string | null;
+  noticeEnabled?: boolean | null;
+  noticeText?: string | null;
+  noticeHref?: string | null;
+  defaultDescription?: string | null;
+  defaultShareImage?: (number | null) | Media;
+  googleVerification?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1469,6 +1457,32 @@ export interface AvailabilitySelect<T extends boolean = true> {
         reason?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  firmName?: T;
+  email?: T;
+  phone?: T;
+  address?: T;
+  mapUrl?: T;
+  officeHours?: T;
+  notifyEmail?: T;
+  facebook?: T;
+  linkedin?: T;
+  medium?: T;
+  instagram?: T;
+  noticeEnabled?: T;
+  noticeText?: T;
+  noticeHref?: T;
+  defaultDescription?: T;
+  defaultShareImage?: T;
+  googleVerification?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

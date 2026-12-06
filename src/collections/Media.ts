@@ -3,10 +3,10 @@ import { canEdit } from '../access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: 'File', plural: 'Media' },
+  labels: { singular: 'Image or file', plural: 'Images & files' },
   admin: {
-    group: 'Content',
-    description: 'Drag images, PDFs or posters here. Images are resized and compressed automatically.',
+    group: 'Website / Вэбсайт',
+    description: 'Drag photos, posters or PDFs here. Images are resized and compressed automatically. / Зураг, PDF файлаа энд чирж оруулна.',
     defaultColumns: ['filename', 'alt', 'updatedAt'],
   },
   access: { read: () => true, create: canEdit, update: canEdit, delete: canEdit },

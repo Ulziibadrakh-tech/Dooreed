@@ -4,7 +4,7 @@ import { isOwner, ownerField } from '../access'
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'User', plural: 'Users' },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'email', 'role'], group: 'Settings' },
+  admin: { useAsTitle: 'name', defaultColumns: ['name', 'email', 'role'], group: 'Firm & users / Компани, хэрэглэгч' },
   auth: {
     tokenExpiration: 60 * 60 * 8,
     maxLoginAttempts: 5,

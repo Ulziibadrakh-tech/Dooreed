@@ -9,7 +9,8 @@ export const Posts: CollectionConfig = {
   labels: { singular: 'Article', plural: 'Articles' },
   admin: {
     useAsTitle: 'title',
-    group: 'Insights',
+    description: 'News and insights. Click "Create new" to write one. Save a draft any time; press Publish when it is ready. / Нийтлэл, мэдээ.',
+    group: 'Website / Вэбсайт',
     defaultColumns: ['title', 'publishedAt', 'languages', '_status'],
     listSearchableFields: ['title', 'slug'],
     livePreview: {

@@ -14,7 +14,7 @@ export const Availability: GlobalConfig = {
   slug: 'availability',
   label: 'Booking hours',
   admin: {
-    group: 'Appointments',
+    group: 'Booking setup / Цаг захиалгын тохиргоо',
     description: 'When clients can book consultations. All times are Ulaanbaatar time; visitors see them converted to their own time zone.',
   },
   access: { read: () => true, update: canEdit },

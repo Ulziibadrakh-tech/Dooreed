@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Locale } from '@/lib/site'
 import { getNavigation, getSettings } from '@/lib/data'
 import { localizeHref } from './href'
+import { SocialLinks } from './SocialLinks'
 
 export async function Footer({ locale }: { locale: Locale }) {
   const [nav, s] = await Promise.all([getNavigation(locale), getSettings(locale)])
@@ -42,11 +43,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
         <div className="footer__base">
           <span>© {year} {s?.firmName || 'DOOREED LLC'}</span>
-          <span style={{ display: 'flex', gap: '1.2em' }}>
-            {s?.facebook ? <a href={s.facebook} rel="noopener me" target="_blank">Facebook</a> : null}
-            {s?.linkedin ? <a href={s.linkedin} rel="noopener me" target="_blank">LinkedIn</a> : null}
-            {s?.medium ? <a href={s.medium} rel="noopener me" target="_blank">Medium</a> : null}
-          </span>
+          <SocialLinks s={s} className="social--footer" />
         </div>
       </div>
     </footer>

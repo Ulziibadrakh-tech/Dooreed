@@ -10,7 +10,7 @@ const item = [
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: 'Menus',
-  admin: { group: 'Settings', description: 'The top menu and the footer links.' },
+  admin: { group: 'Website / Вэбсайт', description: 'The top menu and the footer links.' },
   access: { read: () => true, update: canEdit },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [

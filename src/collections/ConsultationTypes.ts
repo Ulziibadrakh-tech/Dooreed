@@ -6,7 +6,7 @@ export const ConsultationTypes: CollectionConfig = {
   labels: { singular: 'Consultation type', plural: 'Consultation types' },
   admin: {
     useAsTitle: 'title',
-    group: 'Appointments',
+    group: 'Booking setup / Цаг захиалгын тохиргоо',
     defaultColumns: ['title', 'durationMinutes', 'mode', 'active'],
     description: 'The kinds of meeting visitors can book.',
   },
