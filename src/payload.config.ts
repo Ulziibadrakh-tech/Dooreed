@@ -5,7 +5,6 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
-import { migrations } from './migrations'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -36,9 +35,9 @@ const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || 'file:./do
 const db = dbUrl.startsWith('postgres')
   ? postgresAdapter({
       pool: { connectionString: dbUrl },
-      // Schema is managed by migrations in src/migrations; they run on start-up in production.
+      // Schema is managed by migrations in src/migrations, applied by scripts/build.mjs
+      // (and by `pnpm vercel:seed`) before the app starts.
       push: false,
-      prodMigrations: migrations,
     })
   : // Local SQLite preview: schema changes are applied by scripts/fix-sqlite-schema.mjs
     sqliteAdapter({ client: { url: dbUrl }, push: process.env.SQLITE_PUSH === 'true' })

@@ -19,9 +19,15 @@ export const revalidate = 3600
 type P = { params: Promise<{ lang: string; slug: string }>; searchParams: Promise<{ page?: string }> }
 
 export async function generateStaticParams() {
-  const payload = await payloadClient()
-  const res = await payload.find({ collection: 'posts', where: { _status: { equals: 'published' } }, limit: 1000, depth: 0, select: { slug: true, languages: true } })
-  return res.docs.flatMap((p) => ((p.languages as Locale[]) || []).filter((l) => LOCALES.includes(l)).map((lang) => ({ lang, slug: p.slug as string })))
+  // An empty or unreachable database must not fail the build: pages then render on first visit.
+  try {
+    const payload = await payloadClient()
+    const res = await payload.find({ collection: 'posts', where: { _status: { equals: 'published' } }, limit: 1000, depth: 0, select: { slug: true, languages: true } })
+    return res.docs.flatMap((p) => ((p.languages as Locale[]) || []).filter((l) => LOCALES.includes(l)).map((lang) => ({ lang, slug: p.slug as string })))
+  } catch (e) {
+    console.warn('generateStaticParams: no content yet', (e as Error).message)
+    return []
+  }
 }
 
 export async function generateMetadata({ params, searchParams }: P): Promise<Metadata> {

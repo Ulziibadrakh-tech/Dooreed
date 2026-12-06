@@ -15,11 +15,17 @@ export const revalidate = 3600
 type P = { params: Promise<{ lang: string; path: string[] }> }
 
 export async function generateStaticParams() {
-  const payload = await payloadClient()
-  const res = await payload.find({ collection: 'pages', where: { _status: { equals: 'published' } }, limit: 500, depth: 0, select: { slug: true, languages: true } })
-  return res.docs.flatMap((p) =>
-    p.slug === 'home' ? [] : ((p.languages as Locale[]) || ['en']).filter((l) => LOCALES.includes(l)).map((lang) => ({ lang, path: [p.slug as string] })),
-  )
+  // An empty or unreachable database must not fail the build: pages then render on first visit.
+  try {
+    const payload = await payloadClient()
+    const res = await payload.find({ collection: 'pages', where: { _status: { equals: 'published' } }, limit: 500, depth: 0, select: { slug: true, languages: true } })
+    return res.docs.flatMap((p) =>
+      p.slug === 'home' ? [] : ((p.languages as Locale[]) || ['en']).filter((l) => LOCALES.includes(l)).map((lang) => ({ lang, path: [p.slug as string] })),
+    )
+  } catch (e) {
+    console.warn('generateStaticParams: no content yet', (e as Error).message)
+    return []
+  }
 }
 
 async function resolve(lang: string, path: string[]) {
