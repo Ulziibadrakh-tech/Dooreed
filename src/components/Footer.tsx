@@ -11,7 +11,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer__brand">
-          <div className="brand">DOOREED</div>
+          <img src="/logo-wordmark-light.png" alt="DOOREED" width={152} height={30} className="brand__logo" loading="lazy" />
           <p style={{ marginTop: '1em', maxWidth: '36ch' }}>{nav?.footerNote}</p>
           <p>
             {s?.email ? <a href={`mailto:${s.email}`}>{s.email}</a> : null}

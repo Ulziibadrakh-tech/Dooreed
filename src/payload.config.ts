@@ -43,7 +43,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
       titleSuffix: ' · DOOREED Admin',
-      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+      icons: [{ rel: 'icon', type: 'image/png', url: '/icon-192.png' }],
     },
     components: {
       graphics: {

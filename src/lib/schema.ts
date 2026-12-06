@@ -9,7 +9,7 @@ export function organizationSchema(s: Record<string, unknown> | null | undefined
     name: (s?.firmName as string) || 'DOOREED LLC',
     alternateName: 'DOOREED',
     url: SITE_URL + '/',
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: `${SITE_URL}/logo-512.png`,
     email: (s?.email as string) || 'ip@dooreed.com',
     telephone: (s?.phone as string) || undefined,
     address: s?.address ? { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'MN' } : { '@type': 'PostalAddress', addressCountry: 'MN' },

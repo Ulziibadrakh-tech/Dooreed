@@ -19,7 +19,7 @@ export async function Header({ locale, altHref }: { locale: Locale; altHref: str
       <header className="header">
         <div className="wrap header__inner">
           <Link href={locale === 'mn' ? '/mn/' : '/'} className="brand">
-            DOOREED
+            <img src="/logo-wordmark.png" alt="DOOREED" width={132} height={26} className="brand__logo" />
             <small>{locale === 'mn' ? 'Оюуны өмчийн зөвлөх' : 'Intellectual Property'}</small>
           </Link>
           <MobileNav label={d.menu} closeLabel={d.close}>

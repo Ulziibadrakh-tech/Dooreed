@@ -37,7 +37,7 @@ export function buildMetadata(opts: {
       siteName: 'DOOREED',
       locale: opts.locale === 'mn' ? 'mn_MN' : 'en_US',
       type: opts.type || 'website',
-      images: imgUrl ? [{ url: imgUrl.startsWith('http') ? imgUrl : SITE_URL + imgUrl, width: 1200, height: 630 }] : undefined,
+      images: imgUrl ? [{ url: imgUrl.startsWith('http') ? imgUrl : SITE_URL + imgUrl, width: 1200, height: 630 }] : [{ url: SITE_URL + '/logo-512.png', width: 512, height: 512, alt: 'DOOREED' }],
       publishedTime: opts.publishedTime,
       modifiedTime: opts.modifiedTime,
     },

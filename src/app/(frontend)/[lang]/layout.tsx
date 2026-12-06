@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     metadataBase: new URL(SITE_URL),
     title: { default: 'DOOREED · Intellectual Property Services in Mongolia', template: '%s | DOOREED' },
     description: s?.defaultDescription || undefined,
-    icons: { icon: '/favicon.svg' },
+    icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
     verification: s?.googleVerification ? { google: s.googleVerification } : undefined,
     formatDetection: { telephone: false },
   }
